@@ -1,0 +1,41 @@
+name: Weekly router update check
+
+# Keeps the example honest against newer 3.x releases of clear-safe-router:
+# updates within the ^3.5.3 caret range and runs the full check suite. A red
+# run means a new release broke this example — bump the committed lockfile
+# only after a green run. (A new major is never picked up automatically.)
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: weekly-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    name: Update within caret and verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Update clear-safe-router within the caret range
+        run: npm update clear-safe-router
+      - name: Generate route tree
+        run: npm run generate
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Show the lockfile delta to commit
+        if: success()
+        run: |
+          git diff --stat
+          git diff package-lock.json | grep -E '^\+.*"(version|clear-safe-router)"' | head -20 || true

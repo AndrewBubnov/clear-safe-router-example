@@ -1,0 +1,30 @@
+{
+  "name": "clear-safe-router-example",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "A small CRM app demonstrating Clear Safe Router patterns end to end.",
+  "scripts": {
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "build": "vite build",
+    "dev": "vite dev",
+    "generate": "clear-safe-router generate"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.108.8",
+    "clear-safe-router": "^3.5.3",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^16.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^6.0.0",
+    "jsdom": "^31.0.0",
+    "typescript": "^5.9.0",
+    "vite": "^8.0.0",
+    "vitest": "^5.0.0"
+  }
+}
