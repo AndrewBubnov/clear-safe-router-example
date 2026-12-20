@@ -23,6 +23,17 @@ Routes are files under `src/routes/` — the Vite plugin
 registry before typechecking, so generate first after adding or removing a
 route file. Never hand-edit `src/routeTree.gen.ts`.
 
+Two generator rules worth knowing up front (both are easy to trip over when
+setting up a new app):
+
+- **Every `.tsx` file under `src/routes/` becomes a route.** Keep components
+  and pages elsewhere (`src/pages/`, as the lazy page here) — a stray file in
+  `routes/` silently joins the tree, and filenames matter literally (the
+  catch-all is `$.tsx`, not `$tsx.tsx`, which is a valid `$tsx` param route).
+- **Folders need a `route.tsx` parent.** The tree nests by directory, so each
+  section folder (`invoices/`, `clients/`, …) declares its layout route in
+  `route.tsx`, with `index.tsx` / `$param.tsx` files nested under it.
+
 ## Pattern map
 
 | Area | Where to look | Pattern it demonstrates |
@@ -57,7 +68,10 @@ rollback.
 
 `tests/helpers.tsx` shows the isolation routine for a process-global router:
 reseed the mock, `resetRouterState()`, then set the URL — all before mounting
-(`resetRouterState` does not reset `RouterEnv` or `routerConfig`).
+(`resetRouterState` does not reset `RouterEnv` or `routerConfig`). Its
+`navigate()` helper also shows the async-test idiom: wrap navigations in
+`await act(async () => ...)` (and always await that act — a floating
+`void act(...)` poisons the act scope for later assertions).
 
 ## Version pinning
 
